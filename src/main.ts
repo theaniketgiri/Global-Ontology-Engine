@@ -200,6 +200,7 @@ function buildPage(): string {
         <a href="#vision">Vision</a>
         <a href="#platform">Platform</a>
         <a href="#domains">Domains</a>
+        <a href="#ontology">Ontology</a>
         <a href="#architecture">Architecture</a>
         <a href="#stack">Capabilities</a>
         <a href="#contact" class="nav-cta">Contact</a>
@@ -361,7 +362,7 @@ function buildPage(): string {
         <div class="platform-layer reveal reveal-delay-1">
           <div class="platform-layer-icon">${SVG.lock}</div>
           <div class="platform-layer-content">
-            <div class="platform-layer-name">Layer 01 — Kavach</div>
+            <div class="platform-layer-name">Layer 01 — Vajrax</div>
             <div class="platform-layer-title">Security & Governance</div>
             <p class="platform-layer-desc">Zero-trust security with Keycloak SSO, OpenBao secrets management, OPA fine-grained policies. End-to-end encryption at rest (AES-256) and in transit (TLS 1.3). Complete audit trail via OpenTelemetry.</p>
           </div>
@@ -463,9 +464,63 @@ function buildPage(): string {
 
     <div class="divider"></div>
 
+    <!-- ONTOLOGY GRAPH SECTION -->
+    <section id="ontology">
+      <div class="section-label reveal">05 — Ontology</div>
+      <h2 class="section-title reveal">The Living Graph.<br/>Everything is connected.</h2>
+      <p class="section-description reveal">
+        Interactive visualization of the core knowledge graph. Hover over domains to see their direct relationships to the central command engine.
+      </p>
+
+      <div class="graph-container reveal">
+        <canvas id="graphCanvas"></canvas>
+        <div class="graph-center" id="graphCenter">
+          <div class="center-content">
+            <span class="icon">${SVG.brain}</span>
+            <span class="title">COMMAND</span>
+            <span class="subtitle">Core Engine</span>
+          </div>
+        </div>
+        
+        <!-- Domain Nodes -->
+        <div class="graph-node" data-domain="netra" data-angle="0" role="button" tabindex="0" aria-label="Netra Defense Intelligence">
+          <span class="node-icon">${SVG.shield}</span>
+          <span class="node-label">NETRA</span>
+          <div class="node-tooltip">Defense Intelligence: Asset tracking, anomaly detection, satellite imagery.</div>
+        </div>
+        <div class="graph-node" data-domain="chanakya" data-angle="60" role="button" tabindex="0" aria-label="Chanakya Geopolitics">
+          <span class="node-icon">${SVG.globe}</span>
+          <span class="node-label">CHANAKYA</span>
+          <div class="node-tooltip">Geopolitics: Alliance mapping, sanctions, diplomatic sentiment.</div>
+        </div>
+        <div class="graph-node" data-domain="arthashastra" data-angle="120" role="button" tabindex="0" aria-label="Arthashastra Economics">
+          <span class="node-icon">${SVG.chart}</span>
+          <span class="node-label">ARTHAS</span>
+          <div class="node-tooltip">Economics: Trade corridors, currency, recession prediction.</div>
+        </div>
+        <div class="graph-node" data-domain="techradar" data-angle="180" role="button" tabindex="0" aria-label="TechRadar Technology">
+          <span class="node-icon">${SVG.chip}</span>
+          <span class="node-label">NUVOTRON</span>
+          <div class="node-tooltip">Technology: Patent graphs, supply chains, R&D.</div>
+        </div>
+        <div class="graph-node" data-domain="prithvi" data-angle="240" role="button" tabindex="0" aria-label="Prithvi Climate">
+          <span class="node-icon">${SVG.leaf}</span>
+          <span class="node-label">PRITHVI</span>
+          <div class="node-tooltip">Climate: Monsoons, renewable energy, disaster early warning.</div>
+        </div>
+        <div class="graph-node" data-domain="samaj" data-angle="300" role="button" tabindex="0" aria-label="Samaj Society">
+          <span class="node-icon">${SVG.people}</span>
+          <span class="node-label">SAMSARG</span>
+          <div class="node-tooltip">Society: Influence networks, public sentiment tracking.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
     <!-- ARCHITECTURE SECTION -->
     <section id="architecture">
-      <div class="section-label reveal">05 — Architecture</div>
+      <div class="section-label reveal">06 — Architecture</div>
       <h2 class="section-title reveal">Designed for sovereignty.<br/>Built for scale.</h2>
       <p class="section-description reveal">
         Every component is open-source, self-hostable, and air-gap ready. 
@@ -481,7 +536,7 @@ function buildPage(): string {
 
     <!-- CAPABILITIES SECTION -->
     <section id="stack">
-      <div class="section-label reveal">06 — Capabilities</div>
+      <div class="section-label reveal">07 — Capabilities</div>
       <h2 class="section-title reveal">What makes this<br/>different from everything else.</h2>
       <p class="section-description reveal">
         Not another dashboard. Not another analytics tool. 
@@ -529,7 +584,7 @@ function buildPage(): string {
 
     <!-- PRINCIPLES SECTION -->
     <section id="principles">
-      <div class="section-label reveal">07 — Principles</div>
+      <div class="section-label reveal">08 — Principles</div>
       <h2 class="section-title reveal">What we stand for.</h2>
 
       <div class="principles-list">
@@ -582,7 +637,7 @@ function buildPage(): string {
         </div>
         <div class="footer-col">
           <h4>Platform</h4>
-          <a href="#platform">Kavach Security</a>
+          <a href="#platform">Vajrax Security</a>
           <a href="#platform">Srotas Ingestion</a>
           <a href="#platform">Vyuha Ontology</a>
           <a href="#platform">Trikal AI</a>
@@ -592,10 +647,10 @@ function buildPage(): string {
           <h4>Domains</h4>
           <a href="#domains">Netra — Defense</a>
           <a href="#domains">Chanakya — Geopolitics</a>
-          <a href="#domains">Arthashastra — Economics</a>
-          <a href="#domains">TechRadar — Technology</a>
+          <a href="#domains">Arthas — Economics</a>
+          <a href="#domains">Nuvotron — Technology</a>
           <a href="#domains">Prithvi — Climate</a>
-          <a href="#domains">Samaj — Social</a>
+          <a href="#domains">Samsarg — Social</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -812,6 +867,230 @@ function initNavScroll() {
 }
 
 // ============================================
+// Knowledge Graph Interactive Logic
+// ============================================
+function initKnowledgeGraph() {
+  const container = document.querySelector('.graph-container') as HTMLElement;
+  const canvas = document.getElementById('graphCanvas') as HTMLCanvasElement;
+  const centerNode = document.getElementById('graphCenter') as HTMLElement;
+  const domainNodes = document.querySelectorAll('.graph-node');
+
+  if (!container || !canvas || !centerNode) return;
+
+  const ctx = canvas.getContext('2d')!;
+  let width = container.clientWidth;
+  let height = 700;
+  let animationId: number | null = null;
+  let time = 0;
+
+  const center = { x: 0, y: 0 };
+
+  function resize() {
+    width = container.clientWidth;
+    height = window.innerWidth < 768 ? 800 : 700;
+    canvas.width = width * window.devicePixelRatio;
+    canvas.height = height * window.devicePixelRatio;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+    center.x = width / 2;
+    center.y = height / 2;
+    updateNodePositions();
+  }
+
+  function updateNodePositions() {
+    const currentRadius = window.innerWidth < 768 ? Math.min(width, height) * 0.35 : Math.min(width, height) * 0.35;
+
+    domainNodes.forEach(node => {
+      const el = node as HTMLElement;
+      const angleDeg = parseFloat(el.getAttribute('data-angle') || '0');
+      const angleRad = (angleDeg - 90) * (Math.PI / 180);
+
+      let x = center.x + currentRadius * Math.cos(angleRad);
+      let y = center.y + currentRadius * Math.sin(angleRad);
+
+      if (window.innerWidth < 768) {
+        y = center.y + currentRadius * 1.5 * Math.sin(angleRad);
+        x = center.x + currentRadius * 0.8 * Math.cos(angleRad);
+      }
+
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+    });
+  }
+
+  let hoveredDomain: string | null = null;
+  let isCenterHovered = false;
+
+  domainNodes.forEach(node => {
+    node.addEventListener('mouseenter', () => hoveredDomain = node.getAttribute('data-domain'));
+    node.addEventListener('mouseleave', () => hoveredDomain = null);
+  });
+
+  centerNode.addEventListener('mouseenter', () => isCenterHovered = true);
+  centerNode.addEventListener('mouseleave', () => isCenterHovered = false);
+
+  function drawGraph() {
+    ctx.clearRect(0, 0, width, height);
+    time += 0.015;
+
+    drawSphere(time);
+
+    const currentRadius = window.innerWidth < 768 ? Math.min(width, height) * 0.35 : Math.min(width, height) * 0.35;
+
+    domainNodes.forEach(node => {
+      const el = node as HTMLElement;
+      const angleDeg = parseFloat(el.getAttribute('data-angle') || '0');
+      const domain = el.getAttribute('data-domain');
+      const angleRad = (angleDeg - 90) * (Math.PI / 180);
+
+      let targetX = center.x + currentRadius * Math.cos(angleRad);
+      let targetY = center.y + currentRadius * Math.sin(angleRad);
+
+      if (window.innerWidth < 768) {
+        targetY = center.y + currentRadius * 1.5 * Math.sin(angleRad);
+        targetX = center.x + currentRadius * 0.8 * Math.cos(angleRad);
+      }
+
+      const isHighlighted = hoveredDomain === domain || isCenterHovered;
+
+      ctx.beginPath();
+      // Start line at edge of center node roughly
+      const centerEdgeX = center.x + 80 * Math.cos(angleRad);
+      const centerEdgeY = center.y + 80 * Math.sin(angleRad);
+
+      ctx.moveTo(centerEdgeX, centerEdgeY);
+
+      const cp1x = center.x + (targetX - center.x) * 0.3 + Math.cos(time + angleRad) * 15;
+      const cp1y = center.y + (targetY - center.y) * 0.3 + Math.sin(time + angleRad) * 15;
+      const cp2x = center.x + (targetX - center.x) * 0.7 - Math.cos(time + angleRad) * 15;
+      const cp2y = center.y + (targetY - center.y) * 0.7 - Math.sin(time + angleRad) * 15;
+
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, targetX, targetY);
+
+      ctx.strokeStyle = isHighlighted ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = isHighlighted ? 1.5 : 1;
+
+      if (!isHighlighted) {
+        ctx.setLineDash([4, 4]);
+      } else {
+        ctx.setLineDash([]);
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.4)';
+        ctx.shadowBlur = 8;
+      }
+
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.setLineDash([]);
+
+      // Particles on the edges
+      if (isHighlighted || Math.random() < 0.03) {
+        const t = (time * 0.8 + angleDeg) % 1;
+        const px = Math.pow(1 - t, 3) * centerEdgeX + 3 * Math.pow(1 - t, 2) * t * cp1x + 3 * (1 - t) * Math.pow(t, 2) * cp2x + Math.pow(t, 3) * targetX;
+        const py = Math.pow(1 - t, 3) * centerEdgeY + 3 * Math.pow(1 - t, 2) * t * cp1y + 3 * (1 - t) * Math.pow(t, 2) * cp2y + Math.pow(t, 3) * targetY;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 2, 0, Math.PI * 2);
+        ctx.fillStyle = isHighlighted ? 'rgba(255, 255, 255, 1)' : 'rgba(255, 255, 255, 0.6)';
+        ctx.fill();
+        if (isHighlighted) {
+          ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+          ctx.shadowBlur = 6;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+    });
+
+    animationId = requestAnimationFrame(drawGraph);
+  }
+
+  function drawSphere(t: number) {
+    const sphereRadius = 140; // match image scale roughly
+    const lines = 36;
+    const pointsPerLine = 72;
+
+    ctx.save();
+    ctx.translate(center.x, center.y);
+
+    const rotY = t * 0.15;
+    const rotZ = t * 0.05;
+
+    for (let i = 0; i <= lines; i++) {
+      const phi = (i / lines) * Math.PI;
+
+      ctx.beginPath();
+      for (let j = 0; j <= pointsPerLine; j++) {
+        const theta = (j / pointsPerLine) * Math.PI * 2;
+
+        let x = sphereRadius * Math.sin(phi) * Math.cos(theta);
+        let y = sphereRadius * Math.cos(phi);
+        let z = sphereRadius * Math.sin(phi) * Math.sin(theta);
+
+        // noise creates the wavy effect seen in concept
+        const noise = Math.sin(theta * 6 + t * 2) * Math.cos(phi * 5 - t * 2) * 12;
+        x += x / sphereRadius * noise;
+        y += y / sphereRadius * noise;
+        z += z / sphereRadius * noise;
+
+        const x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
+        const z1 = x * Math.sin(rotY) + z * Math.cos(rotY);
+        x = x1;
+        z = z1;
+
+        const x2 = x * Math.cos(rotZ) - y * Math.sin(rotZ);
+        const y2 = x * Math.sin(rotZ) + y * Math.cos(rotZ);
+        x = x2;
+        y = y2;
+
+        const fov = 400;
+        const scale = fov / (fov + z + 150);
+        const projectedX = x * scale;
+        const projectedY = y * scale;
+
+        if (j === 0) {
+          ctx.moveTo(projectedX, projectedY);
+        } else {
+          ctx.lineTo(projectedX, projectedY);
+        }
+      }
+
+      const depthAlpha = 0.05 + Math.sin(phi) * 0.15;
+      ctx.strokeStyle = `rgba(255, 255, 255, ${depthAlpha})`;
+      ctx.lineWidth = 1;
+
+      if (isCenterHovered) {
+        ctx.strokeStyle = `rgba(255, 255, 255, ${depthAlpha * 2})`;
+        ctx.lineWidth = 1.2;
+      }
+
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (!animationId) animationId = requestAnimationFrame(drawGraph);
+      } else {
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+      }
+    });
+  });
+
+  observer.observe(container);
+}
+
+// ============================================
 // Counter animation
 // ============================================
 function initCounters() {
@@ -852,3 +1131,4 @@ initHeroCanvas()
 initScrollReveal()
 initNavScroll()
 initCounters()
+initKnowledgeGraph()
