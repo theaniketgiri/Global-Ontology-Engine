@@ -473,47 +473,7 @@ function buildPage(): string {
       </p>
 
       <div class="arch-visual reveal">
-        <div class="arch-flow">
-          <div class="arch-row">
-            <div class="arch-node primary">Command UI</div>
-            <div class="arch-node">Cytoscape.js</div>
-            <div class="arch-node">MapLibre</div>
-            <div class="arch-node">ECharts</div>
-            <div class="arch-node">WebSocket</div>
-          </div>
-          <div class="arch-connector">↓ ↓ ↓ ↓ ↓</div>
-          <div class="arch-row">
-            <div class="arch-node primary">Trikal AI</div>
-            <div class="arch-node">LLaMA 3</div>
-            <div class="arch-node">LlamaIndex RAG</div>
-            <div class="arch-node">Qdrant Vectors</div>
-            <div class="arch-node">PyTorch</div>
-          </div>
-          <div class="arch-connector">↓ ↓ ↓ ↓ ↓</div>
-          <div class="arch-row">
-            <div class="arch-node primary">Vyuha Ontology</div>
-            <div class="arch-node">Apache AGE</div>
-            <div class="arch-node">JanusGraph</div>
-            <div class="arch-node">Apache Jena</div>
-            <div class="arch-node">FastAPI + GraphQL</div>
-          </div>
-          <div class="arch-connector">↓ ↓ ↓ ↓ ↓</div>
-          <div class="arch-row">
-            <div class="arch-node primary">Srotas Ingestion</div>
-            <div class="arch-node">Kafka</div>
-            <div class="arch-node">PySpark</div>
-            <div class="arch-node">Flink</div>
-            <div class="arch-node">spaCy NLP</div>
-          </div>
-          <div class="arch-connector">↓ ↓ ↓ ↓ ↓</div>
-          <div class="arch-row">
-            <div class="arch-node primary">Kavach Security</div>
-            <div class="arch-node">Keycloak</div>
-            <div class="arch-node">OpenBao</div>
-            <div class="arch-node">OPA</div>
-            <div class="arch-node">OpenTelemetry</div>
-          </div>
-        </div>
+        <img src="/architecture.svg" alt="Global Ontology Engine Architecture Diagram" class="arch-svg-img" />
       </div>
     </section>
 

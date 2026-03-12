@@ -736,11 +736,15 @@ section {
 /* === ARCHITECTURE SECTION === */
 .arch-visual {
   margin-top: 80px;
-  padding: 60px;
+  padding: 40px;
   border: 1px solid var(--mid-gray);
   background: var(--near-black);
   position: relative;
   overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
 }
 
 .arch-visual::before {
@@ -751,53 +755,19 @@ section {
     repeating-linear-gradient(90deg, var(--grid-line-color) 0, var(--grid-line-color) 1px, transparent 1px, transparent 60px),
     repeating-linear-gradient(0deg, var(--grid-line-color) 0, var(--grid-line-color) 1px, transparent 1px, transparent 60px);
   pointer-events: none;
+  opacity: 0.5;
 }
 
-.arch-flow {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+.arch-svg-img {
   position: relative;
   z-index: 1;
-}
-
-.arch-row {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.arch-node {
-  padding: 14px 24px;
-  border: 1px solid var(--mid-gray);
-  background: rgba(10, 10, 10, 0.8);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--silver);
-  letter-spacing: 0.08em;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-}
-
-.arch-node:hover {
-  border-color: var(--baby-white);
-  color: var(--cream);
-  background: rgba(30, 30, 30, 0.9);
-}
-
-.arch-node.primary {
-  border-color: var(--gray);
-  color: var(--cream);
-  font-weight: 500;
-}
-
-.arch-connector {
-  display: flex;
-  justify-content: center;
-  color: var(--gray);
-  font-size: 1.2rem;
-  letter-spacing: 0.5em;
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  /* The SVG is black strokes on transparent/white background.
+     This filter sequence makes the black strokes cream/white to match the dark theme */
+  filter: invert(1) hue-rotate(180deg) brightness(1.2) contrast(0.9);
+  opacity: 0.9;
 }
 
 /* === CAPABILITY SECTION (replaces raw tech stack dump) === */
