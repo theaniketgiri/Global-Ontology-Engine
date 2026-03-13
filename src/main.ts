@@ -194,7 +194,7 @@ function buildPage(): string {
     <nav class="nav" id="nav">
       <div class="nav-logo">
         ${SVG.logoMark}
-        <span>Global Ontology Engine</span>
+        <span> Mindblix - Global Ontology Engine</span>
       </div>
       <div class="nav-links">
         <a href="#vision">Vision</a>
@@ -203,7 +203,7 @@ function buildPage(): string {
         <a href="#ontology">Ontology</a>
         <a href="#architecture">Architecture</a>
         <a href="#stack">Capabilities</a>
-        <a href="#contact" class="nav-cta">Contact</a>
+        <a href="https://github.com/theaniketgiri/Global-Ontology-Engine" class="nav-cta">Github</a>
       </div>
     </nav>
 
@@ -655,7 +655,7 @@ function buildPage(): string {
       </div>
       <div class="footer-bottom">
         <p>India Innovates 2026 — Bharat Mandapam, New Delhi</p>
-        <p>Built with conviction. Open-source forever.</p>
+        <p>Built with conviction.</p>
       </div>
     </footer>
   `
